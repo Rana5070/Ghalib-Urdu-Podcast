@@ -1,0 +1,17 @@
+# Streamlit Community Cloud installs this file with pip.
+# The CPU index keeps torch ~200 MB instead of the ~2.3 GB CUDA build.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.5.1+cpu ; python_version < "3.13"
+torch ; python_version >= "3.13"
+
+# Pinned: transformers 4.5x aborts on this repo with
+# "additional_chat_templates does not exist on main" when it loads the tokenizer.
+# 4.46.3 loads intfloat/multilingual-e5-base cleanly (verified with torch 2.x on CPU).
+transformers==4.46.3
+tokenizers>=0.20,<0.21
+
+streamlit>=1.36
+plotly>=5.20
+pandas>=2.0
+numpy>=1.26

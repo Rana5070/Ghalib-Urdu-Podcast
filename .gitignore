@@ -1,0 +1,12 @@
+# local environment and caches
+.venv/
+__pycache__/
+*.pyc
+.hf_cache/
+
+# the raw project data bundle (286 MB, kept out of the repository)
+all_outputs.zip
+
+# launcher / runtime logs
+*.log
+run_app_log.txt
